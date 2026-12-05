@@ -1,12 +1,15 @@
 <?php
 
-namespace App\\Models;
+namespace App\Models;
 
-use Illuminate\\Database\\Eloquent\\Model;
-use Illuminate\\Database\\Eloquent\\Relations\\BelongsTo;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Student extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
         'school_id', 'admission_no', 'first_name', 'last_name',
         'date_of_birth', 'gender', 'class_name', 'section',
